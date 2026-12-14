@@ -1,0 +1,7 @@
+.DS_Store
+.env
+.model-cache/
+khmer_sparktts_final/
+outputs/
+__pycache__/
+*.py[cod]
