@@ -36,10 +36,13 @@ def check_checkpoint() -> None:
     """Give a clear error if the fine-tuned folder is not mounted correctly."""
     required_files = [
         CHECKPOINT_DIR / "config.json",
-        CHECKPOINT_DIR / "model.safetensors",
         CHECKPOINT_DIR / "tokenizer.json",
     ]
     missing_files = [path.name for path in required_files if not path.is_file()]
+    has_single_weights = (CHECKPOINT_DIR / "model.safetensors").is_file()
+    has_sharded_weights = (CHECKPOINT_DIR / "model.safetensors.index.json").is_file()
+    if not has_single_weights and not has_sharded_weights:
+        missing_files.append("model.safetensors or model.safetensors.index.json")
     if missing_files:
         missing = ", ".join(missing_files)
         raise FileNotFoundError(

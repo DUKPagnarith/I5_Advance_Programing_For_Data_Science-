@@ -37,7 +37,7 @@ Follow app logs with:
 docker compose logs -f app
 ```
 
-- If Docker says a checkpoint file is missing, confirm `Docker/khmer_sparktts_final/model.safetensors` exists.
+- If Docker says a checkpoint file is missing, confirm the model folder contains its config and tokenizer, plus either `model.safetensors` or `model.safetensors.index.json` with all referenced weight shards.
 - If the first decoder download fails, check the internet connection and run `docker compose up` again; Hugging Face resumes cached downloads.
 - If generation fails to produce audio, try a shorter Khmer phrase and leave the token limit at 512.
 
