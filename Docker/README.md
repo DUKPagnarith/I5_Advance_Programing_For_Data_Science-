@@ -6,7 +6,7 @@ This runs the fine-tuned Khmer Spark-TTS checkpoint in a local browser app. Trai
 
 `khmer_sparktts_final/` is the checkpoint copied from Google Drive. It contains the model weights, configuration, and tokenizer. Keep that folder in place; Compose mounts it into the container as read-only.
 
-The fine-tuned checkpoint is also being published at [rith2005/khmer-sparktts](https://huggingface.co/rith2005/khmer-sparktts). It is private, so sign in to an account with access before downloading it. From this directory, use:
+The fine-tuned checkpoint is published at [rith2005/khmer-sparktts](https://huggingface.co/rith2005/khmer-sparktts). From this directory, download it with:
 
 ```bash
 hf download rith2005/khmer-sparktts --local-dir khmer_sparktts_final
