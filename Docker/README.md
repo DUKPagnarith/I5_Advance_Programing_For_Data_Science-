@@ -6,6 +6,12 @@ This runs the fine-tuned Khmer Spark-TTS checkpoint in a local browser app. Trai
 
 `khmer_sparktts_final/` is the checkpoint copied from Google Drive. It contains the model weights, configuration, and tokenizer. Keep that folder in place; Compose mounts it into the container as read-only.
 
+The fine-tuned checkpoint is also being published at [rith2005/khmer-sparktts](https://huggingface.co/rith2005/khmer-sparktts). It is private, so sign in to an account with access before downloading it. From this directory, use:
+
+```bash
+hf download rith2005/khmer-sparktts --local-dir khmer_sparktts_final
+```
+
 On the first start, the app downloads the Spark-TTS configuration and BiCodec decoder weights from Hugging Face into `.model-cache/`. The base language model and Wav2Vec model are not downloaded because the fine-tuned checkpoint provides the language model and this text-to-audio path only needs the decoder.
 
 ## Start the app
