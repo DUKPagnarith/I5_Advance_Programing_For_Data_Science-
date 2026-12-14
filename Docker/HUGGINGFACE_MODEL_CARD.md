@@ -8,9 +8,15 @@ tags:
 
 # Khmer Spark-TTS fine-tuned checkpoint
 
-This repository contains a fine-tuned Spark-TTS checkpoint and its tokenizer for generating speech from Khmer text. It was prepared for local CPU inference using the Docker app in the accompanying GitHub repository.
+This is a fine-tuned Spark-TTS model for generating speech from Khmer text. It was prepared for local CPU inference using the Docker app in the accompanying GitHub repository.
 
-The checkpoint includes the fine-tuned language model, configuration, and tokenizer. The Spark-TTS BiCodec audio decoder is downloaded separately by the Docker app from `unsloth/Spark-TTS-0.5B`.
+This repository currently contains model information only. The fine-tuned checkpoint weights and tokenizer files have not been uploaded yet; they will be added separately. After those files are available, download them with:
+
+```bash
+hf download rith2005/khmer-sparktts --local-dir khmer_sparktts_final
+```
+
+The Docker app downloads the Spark-TTS BiCodec audio decoder separately from `unsloth/Spark-TTS-0.5B`.
 
 ## Local inference
 
